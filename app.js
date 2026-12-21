@@ -227,15 +227,32 @@ function picture(i,j,alt=false){
 }
 // Koordinaten auf der Tischfläche in Pixeln des 1536 × 1024 großen Raumbilds.
 // Pro Platz: Tellermitte, Tellerbreite, perspektivische Tiefe und Glasfuß.
+// Glas rechts oberhalb aus Sicht des jeweiligen Gastes, auf freier Holzfläche.
 const seats=[
- [535,793,201,.95,764,813],[975,793,201,.95,1104,709],
- [293,650,172,.83,399,709],[1233,650,172,.83,1123,583],
- [592,553,149,.74,406,573],[973,553,149,.74,791,562]
+ [535,793,201,.95,635,724],[975,793,201,.95,1093,709],
+ [293,650,172,.83,386,707],[1233,650,172,.83,1141,593],
+ [611,553,149,.74,521,599],[994,553,149,.74,910,598]
 ]
 function place(glass,index){
  const b=btn('',()=>{if(Date.now()<suppress)return;active=glass?0:course;paint();if(!glass&&course===2&&(index<Number(part.value))!==preview){preview=!preview;draws[2](1)}sections[active].querySelector('.photo').click()})
  b.className=glass?'glass':'dish'
- b.style.setProperty('--light',[.90,.89,.82,.83,.80,.81][index])
+ // Die Pendelleuchte sitzt über der Mitte des Gestecks.
+ // Für den Lichtabfall die perspektivisch verkürzte Tischachse entzerren.
+ const [px,py,,depth,gx,gy]=seats[index]
+ const dx=(glass?gx:px)-768,dy=(glass?gy:py)-655
+ const distance=Math.hypot(dx,dy/(depth*.75))
+ const angle=Math.atan2(dy,dx)
+ b.style.setProperty('--light',Math.max(.78,.99-distance*.00043))
+ b.style.setProperty('--beam',(angle+Math.PI/2)+'rad')
+ b.style.setProperty('--shade-x',50+dx*.022+'%')
+ b.style.setProperty('--shade-y',50+dy*.044+'%')
+ if(glass){
+  // Längere Schlagschatten für höhere Gläser und größere Abstände zur Lampe.
+  b.style.setProperty('--angle',angle+'rad')
+  b.style.setProperty('--reach',Math.hypot(dx,dy)/580)
+  b.style.setProperty('--glint',dx<0?'60%':'40%')
+  b.append(document.createElement('span'))
+ }
  scene.append(b)
  return b
 }
@@ -268,8 +285,11 @@ function paint(){
  drinks.forEach((b,i)=>{
   b.hidden=active>1
   const [,,size,,x,y]=seats[i],j=choice[0]
-  const w=size*[.68,.56,.58,.68][j]
-  serve(b,picture(0,j),x,y-w*.40,w,w,w*.46,w*.22,w*.42)
+  const w=size*[.59,.52,.52,.59][j]
+  const foot=[.36,.32,.38,.35][j]
+  b.style.setProperty('--tint',['#a8120094','#ffba3959','#b947008c','#ff6900a1'][j])
+  b.style.setProperty('--level',[.24,.17,.13,.24][j])
+  serve(b,picture(0,j),x,y-w*.40,w,w,w*foot,w*foot*.54,w*.40)
   b.setAttribute('aria-label',menu[0][j][0])
  })
  el('overview').replaceChildren(...choice.map((j,i)=>btn(labels[i]+' · '+(i===2&&part.value==='6'?menu[i][j][2]:menu[i][j][0]),()=>{tabs[i].click();scene.scrollIntoView({block:'center'})})))

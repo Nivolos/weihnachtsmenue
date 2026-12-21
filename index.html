@@ -81,14 +81,48 @@ details{margin-top:5px}
  transform:translate(-50%,-50%);
 }
 #room button::before{
- width:var(--base);height:var(--depth);margin-top:var(--offset);
- background:radial-gradient(ellipse closest-side,#280e02dc 20%,#42150094 64%,transparent);
+ width:calc(2 * var(--base));height:calc(2 * var(--depth));margin-top:var(--offset);
+ background:
+  radial-gradient(ellipse 25% 25%,#270d00d9 48%,#481a05b3 70%,transparent),
+  radial-gradient(ellipse 32% 30% at var(--shade-x) var(--shade-y),#40160259,transparent);
 }
 #room button::after{
- width:var(--width);height:var(--height);background:var(--image) center/100% 100% no-repeat;
- filter:sepia(.26) saturate(.95) brightness(var(--light)) drop-shadow(0 .19cqw .13cqw #36110085);
+ width:var(--width);height:var(--height);
+ background:
+  linear-gradient(var(--beam),#ffbc6338,transparent 45%,#47190042),
+  linear-gradient(to bottom,#ffca7622,transparent 55%,#481b0038),
+  var(--image);
+ background-size:100% 100%;
+ mask:var(--image) center/100% 100% no-repeat;
+ filter:sepia(.30) saturate(1.09) brightness(var(--light));
 }
 #room .glass{z-index:1}
+/* Der Glasfuß liegt auf der Tischfläche, der Kelch wirft farbiges Licht aufs Holz. */
+#room .glass span{
+ position:absolute;pointer-events:none;left:50%;top:50%;margin-top:var(--offset);
+ width:calc(var(--width) * var(--level) * var(--reach) + var(--base));
+ height:calc(var(--depth) * 1.65);
+ transform-origin:0 50%;transform:translateY(-50%) rotate(var(--angle));
+ background:
+  radial-gradient(ellipse 20% 28% at 70% 50%,#ffb34196,transparent),
+  radial-gradient(ellipse 33% 44% at 60% 50%,var(--tint),transparent),
+  radial-gradient(ellipse 53% 48% at 45% 50%,#36130092 23%,transparent);
+ opacity:.84;
+}
+#room .glass::before{
+ background:
+  radial-gradient(ellipse 24% 24%,#4015005e 45%,#2c0c00ae 68%,transparent),
+  radial-gradient(ellipse 33% 32% at var(--shade-x) var(--shade-y),#48120373,transparent);
+}
+#room .glass::after{
+ background-image:
+  radial-gradient(ellipse 2.2% 12% at var(--glint) 25%,#fff5cecc,transparent),
+  radial-gradient(ellipse 15% 6% at 50% 88%,#ffc47361,transparent),
+  linear-gradient(var(--beam),#ffb94b38 28%,transparent 48%,#46140055 70%),
+  linear-gradient(to bottom,#ffd78a30,transparent 36%,#ff942f33),
+  var(--image);
+ filter:sepia(.17) saturate(1.12) brightness(var(--light));
+}
 </style>
 <header><small>✦　Familienabend für sechs　✦</small><h2>Weihnachtsmenü</h2></header><div id="room"></div><div id="tabs"></div>
 </div>
@@ -100,4 +134,4 @@ details{margin-top:5px}
 <details id="rezepte"><summary>Rezepte für sechs</summary><p>Ofenangaben für Ober-/Unterhitze. Salz, Pfeffer, Muskat und Wasser nach Bedarf. Für vegetarische Portionen Käse mit mikrobiellem Lab und vegetarische Brühe verwenden. Fleisch und Alternativen getrennt zubereiten.</p><div id="cook"></div></details>
 <details id="einkauf"><summary>Einkaufsliste · <span id="progress"></span></summary><p>Salz, Pfeffer, Muskat und Wasser prüfen. Mengen sind Rezeptmengen. Für eine gemeinsame Checkliste die Liste in eine geteilte Notiz kopieren.</p><button id="copy">Liste kopieren</button><div id="list"></div></details>
 </main><footer><button id="share">Menü teilen</button><a id="wa" target="_blank" rel="noopener noreferrer">WhatsApp</a><p id="note" role="status"></p></footer>
-<dialog><div></div><h3></h3><p></p><button aria-label="Schließen">×</button></dialog><script src="app.js?v=5"></script></body></html>
+<dialog><div></div><h3></h3><p></p><button aria-label="Schließen">×</button></dialog><script src="app.js?v=6"></script></body></html>
