@@ -92,7 +92,7 @@ el('heart').onclick=()=>{
  write('fav',[...favorites].join(','))
  update()
 }
-function update(){
+function update(){paint()
  const key=choice.join('')
  write('last',key)
  write('part',part.value);history.replaceState(null,'','#'+state());render()
@@ -108,6 +108,7 @@ function update(){
  b.style.height='auto';b.style.minHeight='44px'
  b.onclick=()=>choose(code);list.append(b)
  }
+
  const text=['🎄 Mein Weihnachtsmenü',part.selectedOptions[0].textContent,...choice.map((j,i)=>labels[i]+' – '+menu[i][j].join(' · '))].join(String.fromCharCode(10))
  const url=location.href
  el('wa').href='https://wa.me/?text='+encodeURIComponent(text+' '+url)
@@ -187,7 +188,7 @@ function render(){
  block(r,'Beilagen für alle sechs')
  }else block(r,'Für sechs')
  })
- const lines=['Einkauf für sechs',location.href,'Salz, Pfeffer, Muskat und Wasser prüfen.']
+ const lines=['Einkauf für sechs','Menü '+state(),'Salz, Pfeffer, Muskat und Wasser prüfen.']
  const groups=new Map()
  for(const item of all.values()){
  const cat=group(item[0])
@@ -215,6 +216,58 @@ function render(){
  }
  el('copy').textContent='Liste kopieren'
 }
+const scene=el('room'),sections=[...root.querySelectorAll('section')]
+let active=1,course=1
+const tabs=labels.map((label,i)=>{
+ const b=btn(label,()=>{active=i;if(i)course=i;paint()})
+ el('tabs').append(b);return b
+})
+function place(x,y,w,h,angle,glass,index){
+ const b=btn('',()=>{if(Date.now()<suppress)return;active=glass?0:course;paint();if(!glass&&course===2&&(index<Number(part.value))!==preview){preview=!preview;draws[2](1)}sections[active].querySelector('.photo').click()})
+ b.className=glass?'glass':'dish'
+ Object.assign(b.style,{left:x/15.36+'%',top:y/10.24+'%',width:w/15.36+'%',height:h/10.24+'%',transform:'translate(-50%,-50%) rotate('+angle+'deg)'})
+ b.style.setProperty('--beam',x<768?'230deg':'130deg')
+ b.style.setProperty('--light',String([.96,.94,.87,.88,.92,.9][index]))
+ b.style.setProperty('--flip',index%2?'-1':'1')
+ b.style.setProperty('--turn',index>=4?'-1':'1')
+ if(glass){
+ const pool=document.createElement('span')
+ pool.className='pool'
+ Object.assign(pool.style,{left:x/15.36+'%',top:(y+w*.325)/10.24+'%',width:w*.98/15.36+'%'})
+ pool.style.setProperty('--offset',x<768?'-25%':'25%')
+ scene.append(pool)
+ }
+ scene.append(b);return b
+}
+const plates=[[535,793,201,143,-8],[981,794,204,143,8],[293,650,172,107,-12],[1233,650,174,107,12],[592,551,151,82,-4],[973,551,149,82,4]].map((p,i)=>place(...p,false,i))
+const drinks=[[411,678,101],[1114,680,101],[345,542,89],[1189,541,89],[710,535,86],[792,538,86]].map(([x,y,w],i)=>place(x,y,w,w,0,true,i))
+function paint(){
+ tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===active));sections[i].hidden=i!==active})
+ toggle.hidden=active!==2
+ plates.forEach((b,i)=>{
+ const j=choice[course],alt=course===2&&i<Number(part.value)
+ b.classList.toggle('variant',alt)
+ b.style.backgroundPosition=alt?(1+j%2*98)+'% '+(1+Math.floor(j/2)*98)+'%':(1+j*32.67)+'% '+(1+course*32.67)+'%'
+ b.setAttribute('aria-label',menu[course][j][alt?2:0])
+ })
+ drinks.forEach(b=>{b.style.backgroundPosition=(choice[0]%2*100)+'% '+Math.floor(choice[0]/2)*100+'%';b.setAttribute('aria-label',menu[0][choice[0]][0])})
+ el('overview').replaceChildren(...choice.map((j,i)=>btn(labels[i]+' · '+(i===2&&part.value==='6'?menu[i][j][2]:menu[i][j][0]),()=>{tabs[i].click();scene.scrollIntoView({block:'center'})})))
+}
+let down
+scene.onpointerdown=e=>{down=e; e.target.setPointerCapture(e.pointerId)}
+scene.onpointercancel=()=>down=null
+scene.onpointerup=e=>{
+ if(!down)return
+ const dx=e.clientX-down.clientX
+ if(Math.abs(dx)>Math.max(28,Math.abs(e.clientY-down.clientY))){
+ suppress=Date.now()+400
+ const i=down.target.classList.contains('glass')?0:down.target.classList.contains('dish')?course:active
+ tabs[i].click();sections[i].querySelectorAll('nav button')[dx<0?1:0].click()
+ }
+ down=null
+}
+
+
 let incoming=location.hash.slice(1)
 part.value=codeOK(incoming)?incoming[5]:/^[0-6]$/.test(read('part'))?read('part'):'1'
 if(codeOK(incoming))choice=incoming.slice(0,4).split('').map(Number)

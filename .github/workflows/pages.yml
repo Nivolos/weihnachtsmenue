@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: mkdir public && cp index.html app.js icon.png menue.jpg table.jpg plates.jpg alternativen.jpg public/
+      - run: mkdir public && cp index.html app.js icon.png menue.jpg raum.jpg drinks.png plates.jpg alternativen.jpg public/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
