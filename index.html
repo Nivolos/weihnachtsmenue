@@ -34,8 +34,33 @@ dialog div{aspect-ratio:1;background:url(menue.jpg);background-size:404%;border-
 dialog button{position:absolute;right:22px;top:22px}
 dialog h3{font:24px Georgia;margin:14px 0 0}
 #heart[aria-pressed=true]{color:#963e34;background:#f8dfd7}
+#plan{border-top:1px solid var(--border);padding:16px 0;line-height:1.55}
+#plan button,#part{font:500 16px system-ui;color:inherit;border:1px solid var(--border);background:#fffaf4;border-radius:14px;width:auto;height:auto;min-height:46px;padding:10px 12px;overflow-wrap:anywhere}
+#part{display:block;width:100%;margin:6px 0 12px}
+#plan #store,#plan #copy{background:#224839;color:white}
+.bar,#saved>div{display:flex;gap:6px;margin-bottom:12px}
+.bar button,#saved button:first-child{flex:1}
+#plan details{border-top:1px solid var(--border);padding:4px 0}
+#plan summary{cursor:pointer;padding:12px 0;font:21px Georgia}
+#cook summary{font-size:18px}
+#plan h4{margin:18px 0 6px;color:#903e36}
+#plan p{margin:4px 0 14px}
+#plan ol{padding-left:22px}
+#plan li{margin-bottom:10px}
+#list label{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--border)}
+#list input{width:21px;height:21px;accent-color:#224839}
+#list input:checked+span{text-decoration:line-through;opacity:.65}
+#list textarea{width:95%;height:220px}
+#progress{font:14px system-ui}
 </style>
 <header><small>✦　Familienabend für sechs　✦</small><h2>Weihnachtsmenü</h2></header>
 </div>
-<footer><button id="random">⤨ Zufallsmenü</button><button id="heart"></button><a id="wa" target="_blank" rel="noopener noreferrer">Über WhatsApp teilen</a><button id="share">Menü teilen</button><div id="fav"></div><p id="note" role="status"></p></footer>
-<dialog><div></div><h3></h3><button aria-label="Schließen">×</button></dialog><script src="app.js"></script></body></html>
+<main id="plan">
+<label for="part">Hauptgang für sechs</label>
+<select id="part"></select><p id="altName"></p>
+<div class="bar"><button id="store">Menü speichern</button><button id="random">Zufallsmenü</button></div>
+<details><summary>Meine Menüs</summary><p>Auf diesem Gerät gespeichert. Mit „Menü teilen“ öffnet ihr dieselbe Auswahl auf einem zweiten Gerät. Häkchen und Namen bleiben hier.</p><div id="saved"></div><button id="heart"></button><div id="fav"></div></details>
+<details id="rezepte"><summary>Rezepte für sechs</summary><p>Ofenangaben für Ober-/Unterhitze. Salz, Pfeffer, Muskat und Wasser nach Bedarf. Für vegetarische Portionen Käse mit mikrobiellem Lab und vegetarische Brühe verwenden. Fleisch und Alternativen getrennt zubereiten.</p><div id="cook"></div></details>
+<details id="einkauf"><summary>Einkaufsliste · <span id="progress"></span></summary><p>Salz, Pfeffer, Muskat und Wasser prüfen. Mengen sind Rezeptmengen. Für eine gemeinsame Checkliste die Liste in eine geteilte Notiz kopieren.</p><button id="copy">Liste kopieren</button><div id="list"></div></details>
+</main><footer><button id="share">Menü teilen</button><a id="wa" target="_blank" rel="noopener noreferrer">WhatsApp</a><p id="note" role="status"></p></footer>
+<dialog><div></div><h3></h3><button aria-label="Schließen">×</button></dialog><script src="app.js?v=2"></script></body></html>

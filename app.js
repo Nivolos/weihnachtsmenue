@@ -1,5 +1,36 @@
+// Mengen für sechs, bei Varianten pro Portion. Einheiten immer identisch halten.
+const recipes=[
+[
+['600 ml Cranberrysaft|600 ml Sekt (auch alkoholfrei)|6 Zweige Rosmarin|120 g Cranberrys|12 Stück Eiswürfel','Saft und Sekt kalt stellen. Cranberrys, Eis und je einen Zweig auf sechs große Gläser verteilen. Saft eingießen und direkt vor dem Servieren mit Sekt auffüllen.'],
+['600 ml Birnennektar|600 ml Sprudelwasser|1 Stück Zitronen|6 Zweige Thymian|12 Stück Eiswürfel','Thymian leicht andrücken. Nektar mit dem Saft der Zitrone verrühren. Auf sechs Gläser mit Eis und Thymian verteilen und mit Sprudel aufgießen.'],
+['1200 ml Apfelsaft|2 Stück Zimtstangen|3 Stück Sternanis|1 Stück Orangen','Orange in Scheiben schneiden. Mit Saft und Gewürzen erhitzen, zugedeckt 15 Minuten ziehen lassen. Abseihen und warm in Tassen servieren.'],
+['600 ml Orangensaft|600 ml Tonic Water|1 Stück Orangen|6 Zweige Rosmarin|12 Stück Eiswürfel','Orange in Scheiben schneiden. Eis, Rosmarin und Orange auf Gläser verteilen. Saft und Tonic zu gleichen Teilen aufgießen. Für die alkoholische Variante Tonic durch Prosecco ersetzen.']
+],[
+['350 g Maronen (gegart)|1 Stück Äpfel|100 g Zwiebeln|25 g Butter|700 ml Gemüsebrühe|100 g Crème fraîche|3 Zweige Thymian|90 g Weißbrot','Zwiebel und entkernten Apfel würfeln. In der Hälfte der Butter 5 Minuten anschwitzen. Maronen, Thymianblättchen und Brühe zugeben, 15 Minuten köcheln. Pürieren und abschmecken.|Brot würfeln und in übriger Butter goldbraun rösten. Suppe mit Crème fraîche und Croûtons anrichten.'],
+['375 g Burrata|150 g Feldsalat|3 Stück Birnen|20 g Butter|30 g Honig|80 g Granatapfelkerne|60 g Walnüsse|30 ml Balsamico|45 ml Olivenöl','Salat waschen und trocknen. Nüsse trocken rösten. Birnen entkernen, in Spalten schneiden und mit Butter und der Hälfte des Honigs 4 Minuten braten.|Restlichen Honig, Essig und Öl verquirlen. Salat darin wenden, Burrata teilen und mit Birnen, Nüssen und Kernen anrichten.'],
+['300 g Ziegenkäserolle|6 Stück Feigen|150 g Feldsalat|60 g Walnüsse|30 g Honig|30 ml Himbeeressig|45 ml Olivenöl','Käse in sechs Taler schneiden, mit halbem Honig beträufeln und bei 200 °C 6–8 Minuten backen. Feigen vierteln und Nüsse hacken.|Öl, Essig und restlichen Honig verrühren. Gewaschenen Salat marinieren, Feigen, Nüsse und warme Taler daraufsetzen.'],
+['500 g Rote Bete (gegart)|180 g Ziegenfrischkäse|50 g Crème fraîche|40 g Pistazien|2 Stück Orangen|60 g Rucola|30 ml Olivenöl|20 ml Balsamico','Bete hauchdünn aufschneiden und auf Tellern auslegen. Orangen filetieren, Saft auffangen und mit Öl und Essig mischen.|Käse mit Crème fraîche verrühren und in Tupfen verteilen. Orangen, Rucola und gehackte Pistazien dazugeben, Dressing darüberträufeln.']
+],[
+['1500 g Kartoffeln|400 ml Sahne|200 ml Milch|2 Stück Knoblauchzehen|600 g Möhren|30 g Honig|5 Zweige Thymian|600 g grüne Bohnen|50 g Mandelblättchen|60 g Butter|300 g Schalotten|300 ml Rotwein|300 ml Gemüsebrühe|10 g Speisestärke','Kartoffeln schälen, fein hobeln, mit Sahne, Milch, Knoblauch, Muskat und Salz schichten. Bei 180 °C 60–70 Minuten weich backen. Für Wellington das Gratin danach warm halten.|Schalotten halbieren, in einem Drittel der Butter anbraten. Wein und Brühe 20 Minuten einkochen. Stärke kalt anrühren, einrühren und aufkochen.|Möhren längs teilen, mit etwas Wasser, Thymian und einem Drittel der Butter 12 Minuten dünsten, mit Honig glasieren. Bohnen 15 Minuten sprudelnd kochen, abgießen, mit restlicher Butter und gerösteten Mandeln schwenken.',
+['180 g Rinderfilet|5 ml Rapsöl','Filetsteaks salzen, in heißem Öl je Seite 2 Minuten anbraten. Bei 160 °C bis 63 °C Kerntemperatur nachziehen lassen und mindestens 3 Minuten ruhen lassen.'],
+['1 Stück Portobello|100 g Blätterteig|60 g Blattspinat|25 g Walnüsse|5 ml Olivenöl|10 ml Milch','Pilz entstielen, in Öl beidseitig 4 Minuten braten. Spinat zusammenfallen lassen und ausdrücken. Beides abkühlen lassen. Mit gehackten Nüssen in Teig einschlagen, Naht nach unten legen, mit Milch bestreichen. Bei 200 °C 25–30 Minuten backen.']],
+['420 g Risottoreis|40 g Steinpilze (getrocknet)|1500 ml Gemüsebrühe|100 g Schalotten|100 g Butter|90 g Hartkäse (mikrobielles Lab)|450 g Kirschtomaten|600 g Brokkolini|30 ml Olivenöl|1 Stück Zitronen|12 Blätter Salbei','Pilze nach Packung einweichen, abgießen und hacken. Schalotten würfeln, mit Pilzen und Reis in einem Drittel der Butter anschwitzen. Heiße Brühe kellenweise zugeben und 20–25 Minuten unter Rühren garen. Geriebenen Käse unterziehen.|Tomaten mit halbem Öl bei 190 °C 15 Minuten rösten. Brokkolini im restlichen Öl mit einem Schuss Wasser 8 Minuten garen. Restliche Butter mit Salbei aufschäumen und mit Zitronensaft abschmecken.',
+['170 g Schweinefilet|35 g Parmaschinken|5 ml Rapsöl','Filet in dicke Medaillons schneiden, mit Schinken umwickeln und in Öl rundum anbraten. Bei 190 °C bis 63 °C Kerntemperatur garen und mindestens 3 Minuten ruhen lassen.'],
+['160 g Lachsfilet|15 g Hartkäse (mikrobielles Lab)|10 g Semmelbrösel|5 g Petersilie|10 g Butter','Käse reiben und mit Bröseln, gehackter Petersilie und Butter verkneten. Auf den Fisch drücken. Bei 190 °C etwa 15–20 Minuten bis 63 °C Kerntemperatur backen.']],
+['420 g Weißbrot|300 ml Milch|3 Stück Eier|200 g Zwiebeln|30 g Petersilie|100 g Butter|900 g Rotkohl|2 Stück Äpfel|200 ml Apfelsaft|30 ml Apfelessig|600 g Möhren|60 g Röstzwiebeln','Rotkohl hobeln, Äpfel und Zwiebeln würfeln. Halbe Zwiebelmenge und Äpfel in einem Drittel der Butter anschwitzen. Kohl, Saft und Essig zugeben und zugedeckt 50 Minuten weich schmoren.|Restliche Zwiebeln in einem Drittel der Butter dünsten. Mit gewürfeltem Brot und warmer Milch mischen, 15 Minuten quellen lassen. Eier, gehackte Petersilie, Salz und Muskat einarbeiten. Zwei Rollen in saubere dünne Küchentücher wickeln, Enden zubinden und 30 Minuten in siedendem Wasser garen. In Scheiben schneiden.|Möhren in Stifte schneiden und mit restlicher Butter und etwas Wasser 12 Minuten zugedeckt dünsten. Mit Röstzwiebeln anrichten.',
+['250 g Rinderbäckchen (pariert)|50 g Zwiebeln|40 g Möhren|10 g Tomatenmark|100 ml Rotwein|150 ml Rinderfond|5 ml Rapsöl','Etwa 4 Stunden vor dem Essen beginnen. Fleisch würzen und in Öl kräftig anbraten, herausnehmen. Gewürfeltes Gemüse und Tomatenmark anrösten. Mit Wein ablöschen und halbieren lassen. Fond und Fleisch zugeben, zugedeckt bei 150 °C 3–4 Stunden weich schmoren. Bei Bedarf Wasser ergänzen. Fleisch herausnehmen, Sauce pürieren und abschmecken.'],
+['150 g Champignons|100 g Kräuterseitlinge|60 g Schalotten|10 g Tomatenmark|80 ml Rotwein|100 ml Gemüsebrühe|5 g Speisestärke|10 ml Olivenöl','Pilze grob schneiden und portionsweise in Öl kräftig braten. Schalotten halbieren, mit Tomatenmark mitrösten. Mit Wein und Brühe ablöschen und 20 Minuten köcheln. Stärke mit kaltem Wasser anrühren und zum Binden kurz mitkochen.']],
+['800 g Kartoffeln|600 g Knollensellerie|200 ml Milch|80 g Butter|600 g Rosenkohl|30 ml Ahornsirup|30 ml Olivenöl|500 g Möhren|20 g Honig','Kartoffeln und Sellerie schälen, würfeln und in Salzwasser 20 Minuten weich kochen. Abgießen, mit warmer Milch und halber Butter stampfen, mit Muskat würzen.|Rosenkohl halbieren, mit Öl bei 200 °C 25 Minuten rösten, in den letzten 5 Minuten Ahornsirup zugeben. Möhren mit restlicher Butter und etwas Wasser 12 Minuten dünsten, mit Honig glasieren.',
+['200 g Entenbrust|60 ml Portwein|80 ml Orangensaft|10 g Butter','Haut rautenförmig einschneiden, mit der Hautseite in eine kalte Pfanne legen. Bei mittlerer Hitze 8–10 Minuten Fett auslassen, wenden und 2 Minuten braten. Bei 200 °C bis 74 °C Kerntemperatur fertig garen. Ruhen lassen. Fett abgießen, Bratensatz mit Portwein und Saft lösen, auf die Hälfte reduzieren und Butter einrühren.'],
+['170 g Zanderfilet|20 g Butter|40 ml Orangensaft|5 ml Rapsöl','Fisch trocken tupfen, salzen, in Öl auf der Hautseite 4 Minuten braten, wenden und bis 63 °C Kerntemperatur fertig garen. Fisch herausnehmen. Saft kurz einkochen, kalte Butter einrühren.']]
+],[
+['4 Stück Äpfel|25 g Butter|50 g Zucker|2 TL Zimt|150 g Spekulatius|250 g Mascarpone|200 g Quark|100 ml Apfelsaft','Äpfel schälen, entkernen und würfeln. Mit Butter, halbem Zucker und Zimt 8 Minuten braten. Mit halbem Saft ablöschen und abkühlen lassen.|Mascarpone, Quark, übrigen Zucker und Saft glatt rühren. Kekse zerbröseln, mit Äpfeln und Creme in sechs Gläser schichten. 2 Stunden kalt stellen.'],
+['500 ml Sahne|100 ml Milch|50 g Zucker|5 g Agar-Agar (rein)|100 g Spekulatius|350 g Sauerkirschen (abgetropft)|200 ml Glühwein|10 g Speisestärke','Agar-Agar nach Packung für 600 ml dosieren, mit Milch, Sahne und Zucker verrühren und nach Packung sprudelnd kochen. Halbe Keksmenge fein gemahlen einrühren. In sechs Gläser füllen und 4 Stunden kühlen.|Stärke mit etwas kaltem Glühwein anrühren. Übrigen Wein mit Kirschen erhitzen, Stärke einrühren und aufkochen. Lauwarm mit Keksbröseln servieren.'],
+['180 g Zartbitterschokolade|120 g Butter|3 Stück Eier|70 g Zucker|60 g Mehl|60 ml Sahne|450 ml Zimteis|300 g Sauerkirschen (abgetropft)|60 g Spekulatius','Für den Kern 60 g Schokolade in heißer Sahne schmelzen. Auf sechs kleine Silikonformen verteilen und 2 Stunden einfrieren.|Sechs Förmchen fetten. Übrige Schokolade und Butter schmelzen, abkühlen lassen. Eier und Zucker aufschlagen, Schokolade und Mehl unterheben. Kerne mittig in den Teig setzen und bedecken. Bei 180 °C 18–22 Minuten backen, bis der Teig durchgebacken ist. Mit erwärmten Kirschen, Eis und Keksbröseln servieren.'],
+['180 g weiße Schokolade|350 ml Sahne|150 g Quark|2 TL Lebkuchengewürz|3 Stück Orangen|60 g Haselnüsse|30 g Zucker','Schokolade in 100 ml heißer Sahne schmelzen und lauwarm abkühlen lassen. Mit Quark und Gewürz verrühren. Übrige Sahne steif schlagen, unterheben. In sechs Gläser füllen und 3 Stunden kalt stellen.|Zucker in einer Pfanne schmelzen, gehackte Nüsse einrühren und auf Backpapier abkühlen lassen. Orangen filetieren und mit dem Krokant verteilen.']
+]]
 
-(()=>{
+;(()=>{
 const root=document.getElementById('fest6'), labels=['Aperitif','Vorspeise','Hauptgang','Dessert']
 const menu=[
 [['Cranberry-Rosmarin-Spritz','Cranberrysaft, Rosmarin und eisgekühlter Sekt, auch alkoholfrei'],['Birnen-Fizz','Birnennektar, Thymian, Zitrone und Soda'],['Heißer Apfelpunsch','Naturtrüber Apfelsaft, Zimt und Sternanis'],['Orangen-Spritz','Orange, Rosmarin und Prosecco oder Tonic']],
@@ -58,9 +89,9 @@ el('heart').onclick=()=>{
 function update(){
  const key=choice.join('')
  write('last',key)
- history.replaceState(null,'','#'+key)
+ write('part',part.value);history.replaceState(null,'','#'+state());render()
  const liked=favorites.has(key)
- el('heart').textContent=liked?'♥ Gespeichert':'♡ Merken'
+ el('heart').textContent=liked?'♥ Aus Favoriten entfernen':'♡ Als Favorit merken'
  el('heart').setAttribute('aria-pressed',String(liked))
  const list=el('fav')
  list.replaceChildren()
@@ -71,11 +102,118 @@ function update(){
  b.style.height='auto';b.style.minHeight='44px'
  b.onclick=()=>choose(code);list.append(b)
  }
- const text=['🎄 Mein Weihnachtsmenü',...choice.map((j,i)=>labels[i]+' – '+menu[i][j].join(' · '))].join(String.fromCharCode(10))
+ const text=['🎄 Mein Weihnachtsmenü',part.selectedOptions[0].textContent,...choice.map((j,i)=>labels[i]+' – '+menu[i][j].join(' · '))].join(String.fromCharCode(10))
  const url=location.href
  el('wa').href='https://wa.me/?text='+encodeURIComponent(text+' '+url)
  el('share').onclick=async()=>{try{if(navigator.share)await navigator.share({text,url});else{await navigator.clipboard.writeText(url);el('note').textContent='Menülink kopiert.'}}catch(e){if(e.name!=='AbortError')el('note').textContent=url}}
 }
+const part=el('part')
+for(let n=0;n<=6;n++)part.add(new Option((6-n)+' × Fleisch · '+n+' × Alternative',n))
+const codeOK=x=>/^[0-3]{4}-[0-6]$/.test(x)
+function state(){return choice.join('')+'-'+part.value}
+function restorePlan(x){
+ if(!codeOK(x))return
+ part.value=x.slice(-1);choose(x.slice(0,4))
+}
+function load(k){
+ try{return JSON.parse(read(k))||{}}catch{return {}}
+}
+const plans=load('plans')
+const mark=load('checks')
+function btn(label,fn){
+ const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b
+}
+function showPlans(){
+ const box=el('saved');box.replaceChildren()
+ for(const [key,name] of Object.entries(plans)){
+ if(!codeOK(key))continue
+ const row=document.createElement('div')
+ row.append(btn(name+' · '+key[5]+' alt.',()=>restorePlan(key)),btn('Entfernen',()=>{if(confirm('„'+name+'“ entfernen?')){delete plans[key];write('plans',JSON.stringify(plans));showPlans()}}))
+ box.append(row)
+ }
+}
+part.onchange=update
+el('store').onclick=()=>{
+ const key=state(),name=prompt('Name für diese Auswahl',plans[key]||'Weihnachten '+(Object.keys(plans).length+1))
+ if(!name?.trim())return
+ plans[key]=name.trim().slice(0,60);write('plans',JSON.stringify(plans));showPlans()
+}
+function items(str,count){
+ return str.split('|').map(line=>{
+ const [num,unit,...words]=line.split(' ')
+ return [words.join(' '),unit,Number(num)*count]
+ })
+}
+const fmt=([name,u,n])=>n+' '+(u==='Stück'?'':u+' ')+(n===1?({Äpfel:'Apfel',Orangen:'Orange',Zitronen:'Zitrone'}[name]||name):name)
+function group(name){
+ if(/filet|Rinderbäck|Entenbrust|schinken/i.test(name))return 'Fleisch & Fisch'
+ if(/Sahne|Milch|Butter|Quark|Eier|Käse|Burrata|Crème|Mascarpone|Zimteis|Blätterteig/i.test(name))return 'Kühlregal & Eier'
+ if(/saft|wein|Sekt|Nektar|Wasser|Tonic/i.test(name))return 'Getränke'
+ if(/Äpfel|Bete|Nüsse|Feldsalat|Birnen|Petersilie|Rucola|Zitronen|Orangen|Thymian|Salbei|Rosmarin|Zwiebeln|Möhren|Schalotten|Kohl|Sellerie|Bohnen|Knoblauch|Kirschtomaten|Brokkolini|Kartoffeln|Champignons|Spinat|Portobello|Kräuterseitlinge|Granatapfel|Cranberrys|Feigen/i.test(name)&&!name.includes('Röst'))return 'Obst, Gemüse & Kräuter'
+ return 'Vorrat & Sonstiges'
+}
+function add(parent,tag,value){
+ const x=document.createElement(tag);x.textContent=value;parent.append(x);return x
+}
+function render(){
+ const box=el('cook'),list=el('list'),k=state(),a=Number(part.value)
+ el('part').setAttribute('aria-label','Aufteilung für '+menu[2][choice[2]][0]);el('altName').textContent=menu[2][choice[2]][2];const opened=Array.from(box.children,e=>e.open)
+ box.replaceChildren();list.replaceChildren()
+ const all=new Map()
+ choice.forEach((j,i)=>{
+ const r=recipes[i][j],title=menu[i][j][0],alt=menu[i][j][2]
+ const d=add(box,'details','');d.open=opened[i]||false
+ add(d,'summary',i===2&&a===6?alt:title)
+ function block([ingredients,steps],heading,multiplier=1){
+ add(d,'h4',heading)
+ const arr=items(ingredients,multiplier)
+ add(d,'p',arr.map(fmt).join(' · '))
+ const ol=add(d,'ol','')
+ steps.split('|').forEach(t=>add(ol,'li',t))
+ for(const item of arr){
+ const id=item[0]+'|'+item[1]
+ if(all.has(id))all.get(id)[2]+=item[2];else all.set(id,item)
+ }
+ }
+ if(i===2){
+ if(a<6)block(r[2],(6-a)+' × '+title,6-a)
+ if(a)block(r[3],a+' × '+alt,a)
+ block(r,'Beilagen für alle sechs')
+ }else block(r,'Für sechs')
+ })
+ const lines=['Einkauf für sechs',location.href,'Salz, Pfeffer, Muskat und Wasser prüfen.']
+ const groups=new Map()
+ for(const item of all.values()){
+ const cat=group(item[0])
+ if(!groups.has(cat))groups.set(cat,[])
+ groups.get(cat).push(item)
+ }
+ const checked=new Set(mark[k]||[])
+ for(const [cat,entries] of groups){
+ add(list,'h4',cat);lines.push('',cat)
+ for(const item of entries.sort((x,y)=>x[0].localeCompare(y[0],'de'))){
+ const line=fmt(item),row=add(list,'label',''),c=add(row,'input','')
+ lines.push(line);c.type='checkbox';c.checked=checked.has(line)
+ add(row,'span',line)
+ c.onchange=()=>{
+ if(c.checked)checked.add(line);else checked.delete(line)
+ mark[k]=[...checked];write('checks',JSON.stringify(mark));progress()
+ }
+ }
+ }
+ function progress(){el('progress').textContent=list.querySelectorAll('input:checked').length+' von '+all.size+' erledigt'}
+ progress()
+ el('copy').onclick=async()=>{
+ const text=lines.join(String.fromCharCode(10))
+ try{await navigator.clipboard.writeText(text);el('copy').textContent='Liste kopiert'}catch{const t=add(list,'textarea',text);t.select()}
+ }
+ el('copy').textContent='Liste kopieren'
+}
+let incoming=location.hash.slice(1)
+part.value=codeOK(incoming)?incoming[5]:/^[0-6]$/.test(read('part'))?read('part'):'1'
+if(codeOK(incoming))choice=incoming.slice(0,4).split('').map(Number)
+window.addEventListener('hashchange',()=>restorePlan(location.hash.slice(1)))
+showPlans()
 draws.forEach(f=>f())
 update()
 })()
