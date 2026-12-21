@@ -102,13 +102,14 @@ details{margin-top:5px}
  mask:var(--image) center/100% 100% no-repeat;
  filter:sepia(.30) saturate(1.09) brightness(var(--light));
 }
+#room .dish::before{
+ background:
+  radial-gradient(ellipse 23% 24% at 50% 54%,#240900e6 63%,transparent),
+  radial-gradient(ellipse 29% 30% at var(--shade-x) var(--shade-y),#40160296,transparent);
+}
 #room .cup::after{
  background-image:radial-gradient(ellipse 2% 26% at var(--rim) 58%,#fff5cfab,transparent),
   linear-gradient(var(--beam),#ffbe572e,transparent 45%,#47190030),var(--image);
-}
-#room .flat::after{
- border-radius:50%;mask:none;
- box-shadow:inset 0 0 0 .11cqw #fff1cdba,0 .18cqw #d6a779,0 .35cqw #936442,0 .6cqw .38cqw #30120077;
 }
 #room .glass{z-index:1}
 /* Der Glasfuß liegt auf der Tischfläche, der Kelch wirft farbiges Licht aufs Holz. */
@@ -151,4 +152,4 @@ details{margin-top:5px}
 <details id="rezepte"><summary>Rezepte für sechs</summary><p>Ofenangaben für Ober-/Unterhitze. Salz, Pfeffer, Muskat und Wasser nach Bedarf. Für vegetarische Portionen Käse mit mikrobiellem Lab und vegetarische Brühe verwenden. Fleisch und Alternativen getrennt zubereiten.</p><div id="cook"></div></details>
 <details id="einkauf"><summary>Einkaufsliste · <span id="progress"></span></summary><p>Salz, Pfeffer, Muskat und Wasser prüfen. Mengen sind Rezeptmengen. Für eine gemeinsame Checkliste die Liste in eine geteilte Notiz kopieren.</p><button id="copy">Liste kopieren</button><div id="list"></div></details>
 </main><footer><button id="share">Menü teilen</button><a id="wa" target="_blank" rel="noopener noreferrer">WhatsApp</a><p id="note" role="status"></p></footer>
-<dialog><div></div><h3></h3><p></p><button aria-label="Schließen">×</button></dialog><script src="app.js?v=7"></script></body></html>
+<dialog><div></div><h3></h3><p></p><button aria-label="Schließen">×</button></dialog><script src="app.js?v=8"></script></body></html>

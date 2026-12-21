@@ -276,13 +276,13 @@ function paint(){
  const [x,y,size,perspective]=seats[i]
  const bowl=course===1&&j===0
  const cup=course===3&&j!==2
- b.classList.toggle('flat',!cup&&!bowl)
  b.classList.toggle('cup',cup)
  b.style.setProperty('--rim',x<768?'83%':'17%')
  const w=size*(cup ? .51:bowl ? .73:course===1 ? .88:course===3 ? .79:1)
- const h=w*(cup ? .97:bowl ? .91*perspective:.76*perspective)
- const lift=h*(cup ? .20:bowl ? .16:.045)
- serve(b,picture(course,j,alt,i),x,y-lift,w,h,w*(cup ? .75:1.04),w*(cup ? .46:.80)*perspective,lift+w*(cup ? .08:.045))
+ const h=w*(cup ? .97:bowl ? .91*perspective:.56+.47*perspective)
+ // Die Unterkante des Porzellans liegt bei 92 % der Bildhöhe.
+ const lift=cup ? h*.20:bowl ? h*.16:h*.42-w*.34*perspective
+ serve(b,picture(course,j,alt,i),x,y-lift,w,h,w*(cup ? .75:1.04),w*(cup ? .46:bowl ? .80:.68)*perspective,lift+w*(cup ? .08:bowl ? .045:.024))
  b.setAttribute('aria-label',menu[course][j][alt?2:0])
  })
  drinks.forEach((b,i)=>{
