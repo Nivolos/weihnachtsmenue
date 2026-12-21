@@ -57,10 +57,9 @@ const j=choice[i],[title,desc,alt]=menu[i][j]
 const other=i===2&&preview
 const name=other?alt.split(' · ')[1]:title
 if(i===2)toggle.textContent=other?'Fleischgericht ansehen':'Alternative ansehen'
-photo.classList.toggle('alt',other)
+photo.style.backgroundImage=picture(i,j,other)
 photo.setAttribute('aria-label',name+' vergrößern')
-photo.onclick=()=>{if(Date.now()<suppress)return;const zoom=modal.querySelector('div');zoom.classList.toggle('zoomAlt',other);zoom.style.backgroundPosition=other?photo.style.backgroundPosition:(.65+j*32.9)+'% '+(.65+i*32.9)+'%';modal.querySelector('h3').textContent=name;modal.querySelector('p').textContent=desc+(i===2?' · '+(other?title:alt):'');modal.showModal()}
-photo.style.backgroundPosition=other?(1+j%2*98)+'% '+(1+Math.floor(j/2)*98)+'%':(1+j*32.67)+'% '+(1+i*32.67)+'%'
+photo.onclick=()=>{if(Date.now()<suppress)return;const zoom=modal.querySelector('div');zoom.style.backgroundImage=photo.style.backgroundImage;modal.querySelector('h3').textContent=name;modal.querySelector('p').textContent=desc+(i===2?' · '+(other?title:alt):'');modal.showModal()}
 ;[label+'　'+(j+1)+' / 4',name,desc,alt||''].forEach((v,k)=>info.children[k].textContent=v)
 info.lastChild.hidden=!alt
 if(dir&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(const el of [photo,info])el.animate([{opacity:.3,transform:'translateX('+dir*30+'px)'},{opacity:1,transform:'none'}],210)
@@ -219,38 +218,60 @@ function render(){
 const scene=el('room'),sections=[...root.querySelectorAll('section')]
 let active=1,course=1
 const tabs=labels.map((label,i)=>{
- const b=btn(label,()=>{active=i;if(i)course=i;paint()})
+ const b=btn(label,()=>{active=i;course=i||1;paint()})
  el('tabs').append(b);return b
 })
-function place(x,y,w,h,angle,glass,index){
+function picture(i,j,alt=false){
+ const file=i===0?'glas'+j:'gang'+(alt?4:i)+'-'+j
+ return 'url("bilder/'+file+'.webp")'
+}
+// Koordinaten auf der Tischfläche in Pixeln des 1536 × 1024 großen Raumbilds.
+// Pro Platz: Tellermitte, Tellerbreite, perspektivische Tiefe und Glasfuß.
+const seats=[
+ [535,793,201,.95,764,813],[975,793,201,.95,1104,709],
+ [293,650,172,.83,399,709],[1233,650,172,.83,1123,583],
+ [592,553,149,.74,406,573],[973,553,149,.74,791,562]
+]
+function place(glass,index){
  const b=btn('',()=>{if(Date.now()<suppress)return;active=glass?0:course;paint();if(!glass&&course===2&&(index<Number(part.value))!==preview){preview=!preview;draws[2](1)}sections[active].querySelector('.photo').click()})
  b.className=glass?'glass':'dish'
- Object.assign(b.style,{left:x/15.36+'%',top:y/10.24+'%',width:w/15.36+'%',height:h/10.24+'%',transform:'translate(-50%,-50%) rotate('+angle+'deg)'})
- b.style.setProperty('--beam',x<768?'230deg':'130deg')
- b.style.setProperty('--light',String([.96,.94,.87,.88,.92,.9][index]))
- b.style.setProperty('--flip',index%2?'-1':'1')
- b.style.setProperty('--turn',index>=4?'-1':'1')
- if(glass){
- const pool=document.createElement('span')
- pool.className='pool'
- Object.assign(pool.style,{left:x/15.36+'%',top:(y+w*.325)/10.24+'%',width:w*.98/15.36+'%'})
- pool.style.setProperty('--offset',x<768?'-25%':'25%')
- scene.append(pool)
- }
- scene.append(b);return b
+ b.style.setProperty('--light',[.90,.89,.82,.83,.80,.81][index])
+ scene.append(b)
+ return b
 }
-const plates=[[535,793,201,143,-8],[981,794,204,143,8],[293,650,172,107,-12],[1233,650,174,107,12],[592,551,151,82,-4],[973,551,149,82,4]].map((p,i)=>place(...p,false,i))
-const drinks=[[411,678,101],[1114,680,101],[345,542,89],[1189,541,89],[710,535,86],[792,538,86]].map(([x,y,w],i)=>place(x,y,w,w,0,true,i))
+const plates=seats.map((_,i)=>place(false,i))
+const drinks=seats.map((_,i)=>place(true,i))
+
+// Bildgröße und Berührungsfläche getrennt halten, auch bei schmalen Gläsern.
+function serve(b,image,x,y,w,h,base,depth,offset){
+ Object.assign(b.style,{left:x/15.36+'%',top:y/10.24+'%',
+  width:Math.max(w,96)/15.36+'%',height:Math.max(h*.82,90)/10.24+'%'})
+ b.style.setProperty('--image',image)
+ for(const [key,value] of Object.entries({width:w,height:h,base,depth,offset})){
+  b.style.setProperty('--'+key,value/15.36+'cqw')
+ }
+}
 function paint(){
  tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===active));sections[i].hidden=i!==active})
  toggle.hidden=active!==2
  plates.forEach((b,i)=>{
  const j=choice[course],alt=course===2&&i<Number(part.value)
- b.classList.toggle('variant',alt)
- b.style.backgroundPosition=alt?(1+j%2*98)+'% '+(1+Math.floor(j/2)*98)+'%':(1+j*32.67)+'% '+(1+course*32.67)+'%'
+ const [x,y,size,perspective]=seats[i]
+ const bowl=course===1&&j===0
+ const cup=course===3&&j!==2
+ const w=size*(cup ? .54:bowl ? .72:course===1 ? .85:course===3 ? .79:1)
+ const h=w*(cup ? .97:bowl ? .86*perspective:.79*perspective)
+ const lift=h*(cup ? .27:bowl ? .16:.045)
+ serve(b,picture(course,j,alt),x,y-lift,w,h,w*(cup ? .75:1.04),w*.74*perspective,lift+w*.055)
  b.setAttribute('aria-label',menu[course][j][alt?2:0])
  })
- drinks.forEach(b=>{b.style.backgroundPosition=(choice[0]%2*100)+'% '+Math.floor(choice[0]/2)*100+'%';b.setAttribute('aria-label',menu[0][choice[0]][0])})
+ drinks.forEach((b,i)=>{
+  b.hidden=active>1
+  const [,,size,,x,y]=seats[i],j=choice[0]
+  const w=size*[.68,.56,.58,.68][j]
+  serve(b,picture(0,j),x,y-w*.40,w,w,w*.46,w*.22,w*.42)
+  b.setAttribute('aria-label',menu[0][j][0])
+ })
  el('overview').replaceChildren(...choice.map((j,i)=>btn(labels[i]+' · '+(i===2&&part.value==='6'?menu[i][j][2]:menu[i][j][0]),()=>{tabs[i].click();scene.scrollIntoView({block:'center'})})))
 }
 let down
