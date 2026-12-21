@@ -216,6 +216,20 @@ function render(){
  el('copy').textContent='Liste kopieren'
 }
 const scene=el('room'),sections=[...root.querySelectorAll('section')]
+// Die Tischdeko gilt für alle Gänge und bleibt unabhängig vom Menücode.
+const deco=el('deco')
+deco.value=read('deco')
+if(deco.selectedIndex<0)deco.selectedIndex=0
+scene.dataset.deco=deco.value
+function changeDeco(step){
+ deco.selectedIndex=(deco.selectedIndex+step+deco.length)%deco.length
+ scene.dataset.deco=deco.value
+ write('deco',deco.value)
+}
+deco.onchange=()=>changeDeco(0)
+el('prevDeco').onclick=()=>changeDeco(-1)
+el('nextDeco').onclick=()=>changeDeco(1)
+
 let active=1,course=1
 const tabs=labels.map((label,i)=>{
  const b=btn(label,()=>{active=i;course=i||1;paint()})

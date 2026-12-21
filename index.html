@@ -65,6 +65,14 @@ body{max-width:none;margin:auto;padding:0 0 40px}
 #fest6 h2{margin-bottom:0}
 #room{position:relative;aspect-ratio:3/2;background:url(bilder/tisch.webp) center/cover;touch-action:pan-y pinch-zoom}
 #room button{position:absolute;background-color:transparent;border:0;padding:0}
+#room[data-deco="dorf"]{background-image:url(bilder/tisch-dorf.webp)}
+#room[data-deco="wald"]{background-image:url(bilder/tisch-wald.webp)}
+#room[data-deco="natur"]{background-image:url(bilder/tisch-natur.webp)}
+#decor{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0;background:#1f110c;border-bottom:1px solid #ffdcaa38}
+#decor button{color:#ffda99;background:transparent;border-color:#ffe8bd44}
+#decor button:hover,#decor button:active{background:#ffdcaa20}
+#decor label{display:grid;text-align:center;gap:2px}
+#decor select{font:16px Georgia;color:inherit;background:#1f110c;border:0;text-align:center;cursor:pointer;min-width:176px}
 #tabs{display:flex;padding:5px 1%;border-bottom:1px solid #ffdcaa38}
 #tabs button,#overview button,#switch{background:none;border:none;color:inherit;width:auto;border-radius:0;font:500 clamp(12px,3.55cqw,16px) system-ui;padding:0 4px}
 #tabs button{flex:1}
@@ -142,7 +150,20 @@ details{margin-top:5px}
  filter:sepia(.13) saturate(1.08) brightness(var(--light)) contrast(1.09);
 }
 </style>
-<header><small>✦　Familienabend für sechs　✦</small><h2>Weihnachtsmenü</h2></header><div class="table-view"><div id="room"></div></div><div id="tabs"></div>
+<header><small>✦　Familienabend für sechs　✦</small><h2>Weihnachtsmenü</h2></header><div class="table-view"><div id="room"></div></div>
+<div id="decor" role="group" aria-label="Tischdeko">
+ <button id="prevDeco" aria-label="Vorherige Tischdeko">←</button>
+ <label><small>Tischdeko</small>
+  <select id="deco">
+   <option value="rot">Rot &amp; Gold</option>
+   <option value="dorf">Winterdorf</option>
+   <option value="wald">Waldweihnacht</option>
+   <option value="natur">Natur &amp; Kerzen</option>
+  </select>
+ </label>
+ <button id="nextDeco" aria-label="Nächste Tischdeko">→</button>
+</div>
+<div id="tabs"></div>
 </div>
 <main id="plan">
 <details><summary>Menü im Überblick</summary><div id="overview"></div></details><label for="part">Hauptgang für sechs</label>
@@ -152,4 +173,4 @@ details{margin-top:5px}
 <details id="rezepte"><summary>Rezepte für sechs</summary><p>Ofenangaben für Ober-/Unterhitze. Salz, Pfeffer, Muskat und Wasser nach Bedarf. Für vegetarische Portionen Käse mit mikrobiellem Lab und vegetarische Brühe verwenden. Fleisch und Alternativen getrennt zubereiten.</p><div id="cook"></div></details>
 <details id="einkauf"><summary>Einkaufsliste · <span id="progress"></span></summary><p>Salz, Pfeffer, Muskat und Wasser prüfen. Mengen sind Rezeptmengen. Für eine gemeinsame Checkliste die Liste in eine geteilte Notiz kopieren.</p><button id="copy">Liste kopieren</button><div id="list"></div></details>
 </main><footer><button id="share">Menü teilen</button><a id="wa" target="_blank" rel="noopener noreferrer">WhatsApp</a><p id="note" role="status"></p></footer>
-<dialog><div></div><h3></h3><p></p><button aria-label="Schließen">×</button></dialog><script src="app.js?v=8"></script></body></html>
+<dialog><div></div><h3></h3><p></p><button aria-label="Schließen">×</button></dialog><script src="app.js?v=9"></script></body></html>
