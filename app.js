@@ -221,17 +221,18 @@ const tabs=labels.map((label,i)=>{
  const b=btn(label,()=>{active=i;course=i||1;paint()})
  el('tabs').append(b);return b
 })
-function picture(i,j,alt=false){
- const file=i===0?'glas'+j:'gang'+(alt?4:i)+'-'+j
+function picture(i,j,alt=false,seat){
+ const prefix=seat===undefined?'gang':'platz'+seat+'-'
+ const file=i===0?'glas'+j:prefix+(alt?4:i)+'-'+j
  return 'url("bilder/'+file+'.webp")'
 }
 // Koordinaten auf der Tischfläche in Pixeln des 1536 × 1024 großen Raumbilds.
 // Pro Platz: Tellermitte, Tellerbreite, perspektivische Tiefe und Glasfuß.
 // Glas rechts oberhalb aus Sicht des jeweiligen Gastes, auf freier Holzfläche.
 const seats=[
- [535,793,201,.95,635,724],[975,793,201,.95,1093,709],
- [293,650,172,.83,386,707],[1233,650,172,.83,1141,593],
- [611,553,149,.74,521,599],[994,553,149,.74,910,598]
+ [518,797,234,.91,635,723],[954,797,234,.91,1098,709],
+ [307,649,199,.81,418,711],[1215,649,199,.81,1140,566],
+ [625,561,175,.69,523,595],[1010,561,175,.69,913,595]
 ]
 function place(glass,index){
  const b=btn('',()=>{if(Date.now()<suppress)return;active=glass?0:course;paint();if(!glass&&course===2&&(index<Number(part.value))!==preview){preview=!preview;draws[2](1)}sections[active].querySelector('.photo').click()})
@@ -250,7 +251,6 @@ function place(glass,index){
   // Längere Schlagschatten für höhere Gläser und größere Abstände zur Lampe.
   b.style.setProperty('--angle',angle+'rad')
   b.style.setProperty('--reach',Math.hypot(dx,dy)/580)
-  b.style.setProperty('--glint',dx<0?'60%':'40%')
   b.append(document.createElement('span'))
  }
  scene.append(b)
@@ -276,23 +276,32 @@ function paint(){
  const [x,y,size,perspective]=seats[i]
  const bowl=course===1&&j===0
  const cup=course===3&&j!==2
- const w=size*(cup ? .54:bowl ? .72:course===1 ? .85:course===3 ? .79:1)
- const h=w*(cup ? .97:bowl ? .86*perspective:.79*perspective)
- const lift=h*(cup ? .27:bowl ? .16:.045)
- serve(b,picture(course,j,alt),x,y-lift,w,h,w*(cup ? .75:1.04),w*.74*perspective,lift+w*.055)
+ b.classList.toggle('flat',!cup&&!bowl)
+ b.classList.toggle('cup',cup)
+ b.style.setProperty('--rim',x<768?'83%':'17%')
+ const w=size*(cup ? .51:bowl ? .73:course===1 ? .88:course===3 ? .79:1)
+ const h=w*(cup ? .97:bowl ? .91*perspective:.76*perspective)
+ const lift=h*(cup ? .20:bowl ? .16:.045)
+ serve(b,picture(course,j,alt,i),x,y-lift,w,h,w*(cup ? .75:1.04),w*(cup ? .46:.80)*perspective,lift+w*(cup ? .08:.045))
  b.setAttribute('aria-label',menu[course][j][alt?2:0])
  })
  drinks.forEach((b,i)=>{
   b.hidden=active>1
   const [,,size,,x,y]=seats[i],j=choice[0]
-  const w=size*[.59,.52,.52,.59][j]
+  const w=size*[.62,.55,.57,.62][j]
+  // Reflex der Pendelleuchte und der gegenüberliegenden Glaswand.
+  const side=Math.sign(768-x)
+  const curve=[12,10,16,13][j]
+  b.style.setProperty('--glint',50+side*curve+'%')
+  b.style.setProperty('--edge',50-side*curve+'%')
+  b.style.setProperty('--level-y',[24,36,39,23][j]+'%')
   const foot=[.36,.32,.38,.35][j]
   b.style.setProperty('--tint',['#a8120094','#ffba3959','#b947008c','#ff6900a1'][j])
   b.style.setProperty('--level',[.24,.17,.13,.24][j])
   serve(b,picture(0,j),x,y-w*.40,w,w,w*foot,w*foot*.54,w*.40)
   b.setAttribute('aria-label',menu[0][j][0])
  })
- el('overview').replaceChildren(...choice.map((j,i)=>btn(labels[i]+' · '+(i===2&&part.value==='6'?menu[i][j][2]:menu[i][j][0]),()=>{tabs[i].click();scene.scrollIntoView({block:'center'})})))
+ el('overview').replaceChildren(...choice.map((j,i)=>btn(labels[i]+' · '+(i===2&&part.value==='6'?menu[i][j][2]:menu[i][j][0]),()=>{tabs[i].click();scene.parentElement.scrollIntoView({block:'center'})})))
 }
 let down
 scene.onpointerdown=e=>{down=e; e.target.setPointerCapture(e.pointerId)}
