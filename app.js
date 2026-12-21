@@ -217,18 +217,115 @@ function render(){
 }
 const scene=el('room'),sections=[...root.querySelectorAll('section')]
 // Die Tischdeko gilt für alle Gänge und bleibt unabhängig vom Menücode.
-const deco=el('deco')
-deco.value=read('deco')
-if(deco.selectedIndex<0)deco.selectedIndex=0
-scene.dataset.deco=deco.value
-function changeDeco(step){
- deco.selectedIndex=(deco.selectedIndex+step+deco.length)%deco.length
- scene.dataset.deco=deco.value
- write('deco',deco.value)
+// Packungspreise in Cent. Farbvarianten stehen direkt in der jeweiligen Liste.
+const shops={
+ Action:['Emil-von-Behring-Straße 14','https://www.action.com/de-de/laden/brunsbuttel-emil-von-behring-strasse-14/'],
+ JYSK:['Röntgenstraße 6–8','https://jysk.de/filialen/brunsbuettel/roentgenstrasse']
 }
-deco.onchange=()=>changeDeco(0)
-el('prevDeco').onclick=()=>changeDeco(-1)
-el('nextDeco').onclick=()=>changeDeco(1)
+function action(name,price,path){
+ return {name,price,shop:'Action',url:'https://www.action.com/de-de/p/'+path+'/'}
+}
+const products={
+ runner:action('Bestickter Läufer · 40 × 140 cm',199,'3006082/bestickter-tischlaufer'),
+ red:action('Roter Läufer · 40 cm breit',148,'2536873/weihnachtstischlaufer'),
+ cloth:action('Stoffservietten · 4er-Pack',359,'2570849/weihnachtsservietten'),
+ greens:action('Tannengirlande · 270 cm, 40 LEDs',399,'3206751/tannenzweig-girlande-mit-led-beleuchtung'),
+ candles:action('LED-Kerzen · 3er-Set mit Ladestation',795,'3207226/aufladbare-led-kerzen'),
+ balls:action('Weihnachtskugeln · 100er-Set',895,'3201358/set-weihnachtskugeln'),
+ bow:action('Weihnachtsband · 6 Rollen',99,'3006866/weihnachtsband'),
+ house:action('LED-Keramikhäuschen · 11 cm',99,'3225400/dekoratives-hauschen'),
+ trees:action('Mini-Tannen · 9er-Set',399,'3206725/mini-weihnachtbaume'),
+ wire:action('Lichterdraht · 1 m, 20 LEDs',63,'2535965/led-lichterdraht'),
+ cord:action('Juteschnur · 75 m',117,'2560873/juteseil'),
+ tea:action('LED-Teelichter · 4er-Pack',99,'3224644/led-teelichter'),
+ aa:action('Philips AA · 10er-Pack',199,'3225981/philips-batterien-aa'),
+ glass:{name:'ALLAN · braunes Glas, Ø 10 cm',price:300,shop:'JYSK',url:'https://jysk.de/wohnaccessoires/deko/kerzenstander/teelichthalter-allan-o10xh8cm-braun'},
+ beige:{name:'ENGFIOL · 2 Stoffservietten, beige',price:150,shop:'JYSK',url:'https://jysk.de/wohnaccessoires/tischwasche/stoffservietten/stoffserviette-engfiol-40x40-beige-2stk-pck'}
+}
+const settings={
+ rot:{
+  name:'Rot & Gold',
+  tip:'Lege den roten Läufer längs auf den Tisch. Gruppiere drei Kerzen leicht versetzt und führe das Band in weichen Bögen durch die Girlande. Binde je eine kleine Kugel ans Besteck.',
+  extra:'Zwei getrocknete Orangenscheiben und ein paar Zweigspitzen',
+  items:[['red'],['cloth',2,'Rot'],['greens'],['candles',1,'Weiß oder Beige'],['balls',1,'Gold oder Rot, kleine Kugeln auswählen'],['bow'],['aa',1,'3 AA für die Girlande']]
+ },
+ dorf:{
+  name:'Winterdorf',
+  tip:'Raffe den weißen Läufer zu einer kleinen Schneelandschaft. Stelle die Häuser in einem Bogen auf und führe den Lichterdraht wie einen Weg zwischen den Tannen hindurch.',
+  extra:'Etwas weiße Gaze für die Schneefalten und kleine Sterne',
+  items:[['runner',1,'Weiß'],['cloth',2,'Weiß'],['house',3,'Weiß'],['trees'],['wire'],['aa',1,'2 AA für den Draht'],['balls',1,'Silber'],['cord']]
+ },
+ wald:{
+  name:'Waldweihnacht',
+  tip:'Falte den grünen Läufer zu einem schmalen Streifen. Lege die Girlande in eine lockere Schleife. Setze die höchsten Tannen in die Mitte und vier Lichtgläser in die Lücken.',
+  extra:'Sechs Zimtstangen, kleine Zapfen und Zweigspitzen',
+  items:[['runner',1,'Grün'],['cloth',2,'Grün'],['trees'],['greens'],['aa',1,'3 AA für die Girlande'],['tea'],['cord'],['glass',4]]
+ },
+ natur:{
+  name:'Natur & Kerzen',
+  tip:'Lass das Holz sichtbar. Stelle die Gläser in zwei Gruppen mit zwei und drei Lichtern. Verbinde sie mit Zweigen und Lichterdraht. Binde an jede Serviette eine Orangenscheibe.',
+  extra:'Tannengrün, sechs Rosmarinzweige, zehn getrocknete Orangenscheiben, Zimt, Sternanis und Zapfen',
+  items:[['wire'],['aa',1,'2 AA für den Draht'],['tea',2,'Für fünf Gläser'],['cord'],['glass',5],['beige',3]]
+ }
+}
+const money=cents=>(cents/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'})
+const shopDialog=el('shopDialog')
+function link(parent,label,url){
+ const a=add(parent,'a',label+'\u00a0↗')
+ Object.assign(a,{href:url,target:'_blank',rel:'noopener noreferrer'})
+}
+function showSetting(id){
+ scene.dataset.deco=id
+ shopDialog.dataset.deco=id
+ for(const button of el('styles').children)button.setAttribute('aria-pressed',String(button.dataset.deco===id))
+ const {name,tip,extra,items}=settings[id]
+ el('styleName').textContent=name
+ el('tip').textContent=tip
+ el('extras').textContent=extra+'.'
+ el('stores').replaceChildren()
+ const rows=[]
+ function sum(onlyOpen=false){
+  return rows.reduce((total,row)=>total+(onlyOpen&&row.box.checked?0:row.cost),0)
+ }
+ function updateCost(){
+  el('remaining').textContent='Noch offen  '+money(sum(true))
+ }
+ for(const [shop,[address,url]] of Object.entries(shops)){
+  const group=items.filter(([key])=>products[key].shop===shop)
+  if(!group.length)continue
+  const heading=add(el('stores'),'h4','')
+  link(heading,shop+' · '+address,url)
+  for(const [key,count=1,variant] of group){
+   const item=products[key],cost=count*item.price
+   const row=add(el('stores'),'article','')
+   const box=add(row,'input','')
+   box.type='checkbox'
+   box.setAttribute('aria-label',item.name+' vorhanden')
+   const storageKey='deko.'+id+'.'+key
+   box.checked=read(storageKey)==='1'
+   box.onchange=()=>{write(storageKey,box.checked?'1':'0');updateCost()}
+   const info=add(row,'span','')
+   link(info,item.name,item.url)
+   add(info,'small',[variant,count+' × '+money(item.price)].filter(Boolean).join(' · '))
+   add(row,'strong',money(cost))
+   rows.push({box,cost})
+  }
+ }
+ const total=money(sum())
+ el('openShop').textContent='Deko-Einkaufsliste · '+total
+ el('fullCost').textContent='Gesamt  '+total
+ el('offer').hidden=!items.some(([key])=>key==='greens')
+ updateCost()
+}
+for(const [id,style] of Object.entries(settings)){
+ const button=btn(style.name,()=>{showSetting(id);write('deco',id)})
+ button.dataset.deco=id
+ el('styles').append(button)
+}
+const selectedStyle=read('deco')
+showSetting(Object.hasOwn(settings,selectedStyle)?selectedStyle:'rot')
+el('openShop').onclick=()=>{shopDialog.showModal();shopDialog.scrollTop=0}
+el('closeShop').onclick=()=>shopDialog.close()
 
 let active=1,course=1
 const tabs=labels.map((label,i)=>{

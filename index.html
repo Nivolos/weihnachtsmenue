@@ -63,16 +63,40 @@ body{max-width:none;margin:auto;padding:0 0 40px}
 #fest6 header{padding:16px 0 12px}
 #fest6 small{color:#e1b478}
 #fest6 h2{margin-bottom:0}
-#room{position:relative;aspect-ratio:3/2;background:url(bilder/tisch.webp) center/cover;touch-action:pan-y pinch-zoom}
+#room{position:relative;aspect-ratio:3/2;background:var(--table) center/cover;touch-action:pan-y pinch-zoom}
 #room button{position:absolute;background-color:transparent;border:0;padding:0}
-#room[data-deco="dorf"]{background-image:url(bilder/tisch-dorf.webp)}
-#room[data-deco="wald"]{background-image:url(bilder/tisch-wald.webp)}
-#room[data-deco="natur"]{background-image:url(bilder/tisch-natur.webp)}
-#decor{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0;background:#1f110c;border-bottom:1px solid #ffdcaa38}
-#decor button{color:#ffda99;background:transparent;border-color:#ffe8bd44}
-#decor button:hover,#decor button:active{background:#ffdcaa20}
-#decor label{display:grid;text-align:center;gap:2px}
-#decor select{font:16px Georgia;color:inherit;background:#1f110c;border:0;text-align:center;cursor:pointer;min-width:176px}
+[data-deco="rot"]{--table:url(bilder/tisch.webp)}
+[data-deco="dorf"]{--table:url(bilder/tisch-dorf.webp)}
+[data-deco="wald"]{--table:url(bilder/tisch-wald.webp)}
+[data-deco="natur"]{--table:url(bilder/tisch-natur.webp)}
+#decor{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px;padding:14px 2%;background:#1b100c;border-bottom:1px solid #ffdcaa38}
+#styles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,680px)}
+#styles button{display:flex;flex-direction:column;align-items:stretch;width:auto;height:auto;min-width:0;background:#35251e;color:inherit;border:1px solid #ffffff30;border-radius:9px;overflow:hidden;padding:0 0 7px;font:15px Georgia}
+#styles button::before,#shopScene{content:"";display:block;background:var(--table) 50% 67% / 205% auto;aspect-ratio:3.6;margin-bottom:6px}
+#styles button[aria-pressed=true]{background:#ffdfaa;color:#35180d;border-color:#ffdfaa}
+#styles button:hover{border-color:#ffdfaa}
+#openShop{width:auto;border:1px solid #ddbc88;background:none;color:#ffdfaa;font:500 15px system-ui;padding:0 18px;border-radius:24px}
+@media(max-width:600px){
+ #styles{gap:4px}
+ #styles button{font-size:clamp(10px,2.88vw,15px)}
+ #styles button::before{aspect-ratio:1.9;background-size:235%}
+ #decor{padding:9px 2%;gap:8px}
+}
+#shopDialog{padding:0;width:min(94vw,620px);max-height:90dvh;text-align:left;overscroll-behavior:contain}
+#shopDialog header{position:sticky;top:0;padding:14px 5%;background:#243e34;color:#fff4db}
+#shopDialog h2{margin:0;font:26px Georgia}
+#shopDialog button{top:9px;right:12px;color:#243e34}
+#shopScene{aspect-ratio:3.8;background-size:187%;margin:0}
+#shopDialog main{padding:0 5% 16px}
+#shopDialog p{font-size:14px;line-height:1.45}
+#shopDialog h4{margin:22px 0 6px;font-size:14px}
+#shopDialog article,#shopDialog output{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #ded7c9;font-size:14px}
+#shopDialog input{flex:none;width:22px;height:22px;accent-color:#245740;cursor:pointer;margin:0}
+#shopDialog article span{flex:1}
+#shopDialog input:checked+span a{text-decoration:line-through;color:#66746d}
+#shopDialog a{text-underline-offset:3px}
+#shopDialog small:not([hidden]){display:block;color:#675646;margin-top:4px;font-size:12px}
+#shopDialog output{position:sticky;bottom:0;padding:14px 5%;background:#f1e4ce;justify-content:space-between;flex-wrap:wrap}
 #tabs{display:flex;padding:5px 1%;border-bottom:1px solid #ffdcaa38}
 #tabs button,#overview button,#switch{background:none;border:none;color:inherit;width:auto;border-radius:0;font:500 clamp(12px,3.55cqw,16px) system-ui;padding:0 4px}
 #tabs button{flex:1}
@@ -152,16 +176,8 @@ details{margin-top:5px}
 </style>
 <header><small>✦　Familienabend für sechs　✦</small><h2>Weihnachtsmenü</h2></header><div class="table-view"><div id="room"></div></div>
 <div id="decor" role="group" aria-label="Tischdeko">
- <button id="prevDeco" aria-label="Vorherige Tischdeko">←</button>
- <label><small>Tischdeko</small>
-  <select id="deco">
-   <option value="rot">Rot &amp; Gold</option>
-   <option value="dorf">Winterdorf</option>
-   <option value="wald">Waldweihnacht</option>
-   <option value="natur">Natur &amp; Kerzen</option>
-  </select>
- </label>
- <button id="nextDeco" aria-label="Nächste Tischdeko">→</button>
+ <div id="styles"></div>
+ <button id="openShop" aria-haspopup="dialog"></button>
 </div>
 <div id="tabs"></div>
 </div>
@@ -173,4 +189,18 @@ details{margin-top:5px}
 <details id="rezepte"><summary>Rezepte für sechs</summary><p>Ofenangaben für Ober-/Unterhitze. Salz, Pfeffer, Muskat und Wasser nach Bedarf. Für vegetarische Portionen Käse mit mikrobiellem Lab und vegetarische Brühe verwenden. Fleisch und Alternativen getrennt zubereiten.</p><div id="cook"></div></details>
 <details id="einkauf"><summary>Einkaufsliste · <span id="progress"></span></summary><p>Salz, Pfeffer, Muskat und Wasser prüfen. Mengen sind Rezeptmengen. Für eine gemeinsame Checkliste die Liste in eine geteilte Notiz kopieren.</p><button id="copy">Liste kopieren</button><div id="list"></div></details>
 </main><footer><button id="share">Menü teilen</button><a id="wa" target="_blank" rel="noopener noreferrer">WhatsApp</a><p id="note" role="status"></p></footer>
-<dialog><div></div><h3></h3><p></p><button aria-label="Schließen">×</button></dialog><script src="app.js?v=9"></script></body></html>
+<dialog><div></div><h3></h3><p></p><button aria-label="Schließen">×</button></dialog><dialog id="shopDialog" aria-labelledby="styleName">
+ <header><button id="closeShop" aria-label="Schließen">×</button><h2 id="styleName"></h2><small style="color:inherit">6 Plätze · 25541 Brunsbüttel</small></header>
+ <aside id="shopScene"></aside>
+ <main>
+  <p id="tip"></p>
+  <small>Preisstand 21.12.2026 · Passende Produkte zum KI-Bild. Farben und Filialbestand können abweichen. Artikel und Filialen sind verlinkt.</small>
+  <small id="offer">Girlande zum Angebotspreis vom 16. bis 22.12.</small>
+  <p>Hake ab, was du schon hast.</p>
+  <aside id="stores"></aside>
+  <p><b>Zusätzlich aus dem Vorrat oder vor Ort besorgen</b><br><span id="extras"></span></p>
+  <small>Diese Extras sind im Gesamtpreis nicht enthalten. Die Häkchen bleiben je Stil auf diesem Gerät.</small>
+ </main>
+ <output aria-live="polite"><span id="fullCost"></span><strong id="remaining"></strong></output>
+</dialog>
+<script src="app.js?v=10"></script></body></html>
