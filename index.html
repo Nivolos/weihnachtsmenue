@@ -1,0 +1,41 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Weihnachtsmenü für sechs</title><meta name="theme-color" content="#faf7ef"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';base-uri 'none';object-src 'none';form-action 'none'"><body><div id="fest6" lang="de">
+<style>
+#fest6{container-type:inline-size}
+#fest6 header{text-align:center;padding:6px 0 12px}
+#fest6 small{font:500 11px system-ui;letter-spacing:1.6px;text-transform:uppercase;color:color-mix(in srgb,var(--foreground) 64%,var(--green))}
+#fest6 h2{font:italic 32px Georgia;margin:4px 0}
+#fest6 section{display:grid;grid-template-columns:clamp(84px,21cqw,136px) 1fr auto;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--border);touch-action:pan-y pinch-zoom;user-select:none;overflow:hidden}
+#fest6 .photo{aspect-ratio:1;border-radius:12px;background-image:url(menue.jpg);background-size:404% 404%}
+#fest6 h3{font:400 clamp(19px,4cqw,25px)/1.12 Georgia;margin:5px 0;hyphens:auto;overflow-wrap:anywhere}
+#fest6 p{font-size:13px;line-height:1.4;margin:0}
+#fest6 aside{font-size:13px;margin-top:5px;font-weight:500}
+#fest6 nav{display:flex;gap:4px}
+@container(max-width:510px){#fest6 section{gap:9px}#fest6 nav{flex-direction:column}#fest6 small{letter-spacing:.7px}#fest6 aside{overflow-wrap:anywhere}}
+
+body{--foreground:#243e34;--green:#417553;--border:#ded7c9;background:#faf7ef;color:var(--foreground);font:15px system-ui;margin:0 auto;padding:18px 12px;max-width:740px}
+#fest6 aside{color:#883c31}
+button,a{color:inherit;touch-action:manipulation;cursor:pointer}
+button{border:1px solid var(--border);background:#fffaf4;border-radius:50%;font:21px system-ui;width:44px;height:44px}
+button:active{background:#e8e3d6}
+footer{text-align:center;padding:16px 0;border-top:1px solid var(--border)}
+footer a{display:inline-block;padding:12px 20px;border-radius:30px;background:#224839;color:white;text-decoration:none}
+footer p{font-size:13px}
+@container(max-width:510px){#fest6 section{grid-template-columns:24% minmax(0,1fr) 44px}#fest6 h3{font-size:18px}#fest6 p,#fest6 aside{font-size:12px}}
+
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+footer button,#fav button{width:auto;border-radius:32px;font:500 14px system-ui;padding:0 12px}
+footer a{font-size:14px}
+#fav,#note{width:100%}
+#fav button{margin:4px}
+#fest6 button.photo{width:100%;height:auto;border:0;padding:0}
+dialog{background:#faf7ef;color:#243e34;border:0;border-radius:18px;width:min(78vw,440px);text-align:center}
+dialog::backdrop{background:#10231dd9}
+dialog div{aspect-ratio:1;background:url(menue.jpg);background-size:404%;border-radius:12px}
+dialog button{position:absolute;right:22px;top:22px}
+dialog h3{font:24px Georgia;margin:14px 0 0}
+#heart[aria-pressed=true]{color:#963e34;background:#f8dfd7}
+</style>
+<header><small>✦　Familienabend für sechs　✦</small><h2>Weihnachtsmenü</h2></header>
+</div>
+<footer><button id="random">⤨ Zufallsmenü</button><button id="heart"></button><a id="wa" target="_blank" rel="noopener noreferrer">Über WhatsApp teilen</a><button id="share">Menü teilen</button><div id="fav"></div><p id="note" role="status"></p></footer>
+<dialog><div></div><h3></h3><button aria-label="Schließen">×</button></dialog><script src="app.js"></script></body></html>
