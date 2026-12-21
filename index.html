@@ -52,8 +52,39 @@ dialog h3{font:24px Georgia;margin:14px 0 0}
 #list input:checked+span{text-decoration:line-through;opacity:.65}
 #list textarea{width:95%;height:220px}
 #progress{font:14px system-ui}
+body{padding:0 0 42px;max-width:680px}
+#plan,footer{margin:0 5%}
+#fest6{color:#fff3dd;background:linear-gradient(#18090280,transparent 23%,transparent 80%,#15060055),url(table.jpg) center/100% 100%;padding:5cqw 0 3cqw;overflow:hidden}
+#fest6 header{padding:0 0 3cqw}
+#fest6 header small{color:#edce9f;letter-spacing:2.5px}
+#fest6 h2{font-size:clamp(32px,8.6cqw,52px);text-shadow:0 3px 12px #200d06}
+#fest6 section{border:0;display:grid;grid-template-columns:45% 55%;grid-template-rows:auto auto;gap:0;overflow:visible;text-align:center;padding:0 7%;box-sizing:border-box;min-height:36cqw}
+#fest6 section:nth-of-type(even){grid-template-columns:55% 45%}
+#fest6 section:nth-of-type(even) .photo{grid-column:2}
+#fest6 section:nth-of-type(3){grid-template-columns:54% 46%;min-height:47cqw;padding:0 6%}
+#fest6 section:nth-of-type(1){min-height:31cqw}
+#fest6 section:nth-of-type(1) .photo{width:72%}
+#fest6 section:nth-of-type(3) .photo{width:98%}
+#fest6 section button.photo{grid-row:1/3;grid-column:1;justify-self:center;width:89%;background-image:url(plates.jpg);background-size:407% 407%;border-radius:50%;box-shadow:0 7px 12px #150600b0,0 1px 3px #100400;outline:1px solid #d5af7190;outline-offset:-1px}
+#fest6 section button.photo:focus-visible{outline:3px solid white}
+#fest6 section button.photo.alt{background-image:url(alternativen.jpg);background-size:204%}
+#fest6 section div[aria-live]{align-self:end;text-shadow:0 1px 5px #1d0800;min-width:0}
+#fest6 section small{color:#ffe0a6;font:600 clamp(10px,2.7cqw,13px) system-ui;letter-spacing:1px}
+#fest6 h3{font:400 clamp(18px,5.1cqw,30px)/1.07 Georgia;hyphens:auto;margin:4px 0}
+#fest6 section p,#fest6 section aside{display:none}
+#fest6 section nav{flex-direction:row;align-self:start;justify-content:center;gap:4cqw}
+#fest6 nav button{color:#ffebc1;font:25px Georgia;background:transparent;border:0;text-shadow:0 1px 5px #1d0800}
+#fest6 nav button:active{background:#fffae329}
+#switch{display:block;width:auto;border:1px solid #daba82;border-radius:30px;background:#27150bbc;color:#fff0d4;padding:0 16px;font:14px system-ui;margin:1cqw auto 0}
+#plan{padding-top:24px}
+#plan>label{font:24px Georgia}
+#altName{font-style:italic}
+dialog p{font-size:15px;line-height:1.45}
+dialog div.zoomAlt{background-image:url(alternativen.jpg);background-size:204%}
+#fest6 header em{font:12px system-ui;color:#fff0d7}
+@media(min-width:680px){#fest6{padding:24px 0;border-radius:18px}#fest6 section{min-height:30cqw}#fest6 section button.photo{width:75%}#fest6 section:nth-of-type(3) .photo{width:87%}#fest6 section:nth-of-type(3){min-height:42cqw}}
 </style>
-<header><small>✦　Familienabend für sechs　✦</small><h2>Weihnachtsmenü</h2></header>
+<header><small>✦　Familienabend für sechs　✦</small><h2>Weihnachtsmenü</h2><em>Zum Wechseln wischen · Zum Vergrößern antippen</em></header>
 </div>
 <main id="plan">
 <label for="part">Hauptgang für sechs</label>
@@ -63,4 +94,4 @@ dialog h3{font:24px Georgia;margin:14px 0 0}
 <details id="rezepte"><summary>Rezepte für sechs</summary><p>Ofenangaben für Ober-/Unterhitze. Salz, Pfeffer, Muskat und Wasser nach Bedarf. Für vegetarische Portionen Käse mit mikrobiellem Lab und vegetarische Brühe verwenden. Fleisch und Alternativen getrennt zubereiten.</p><div id="cook"></div></details>
 <details id="einkauf"><summary>Einkaufsliste · <span id="progress"></span></summary><p>Salz, Pfeffer, Muskat und Wasser prüfen. Mengen sind Rezeptmengen. Für eine gemeinsame Checkliste die Liste in eine geteilte Notiz kopieren.</p><button id="copy">Liste kopieren</button><div id="list"></div></details>
 </main><footer><button id="share">Menü teilen</button><a id="wa" target="_blank" rel="noopener noreferrer">WhatsApp</a><p id="note" role="status"></p></footer>
-<dialog><div></div><h3></h3><button aria-label="Schließen">×</button></dialog><script src="app.js?v=2"></script></body></html>
+<dialog><div></div><h3></h3><p></p><button aria-label="Schließen">×</button></dialog><script src="app.js?v=3"></script></body></html>

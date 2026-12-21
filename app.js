@@ -44,18 +44,24 @@ function read(k){try{return localStorage.getItem('fest6.'+k)||''}catch{return ''
 function write(k,v){try{localStorage.setItem('fest6.'+k,v)}catch{el('note').textContent='Speichern ist in diesem Browser gesperrt.'}}
 let choice=[location.hash.slice(1),read('last'),'0120'].find(valid).split('').map(Number)
 let favorites=new Set(read('fav').split(',').filter(valid))
-let suppress=0
+let suppress=0,preview=false
+const toggle=btn('Alternative ansehen',()=>{preview=!preview;draws[2](1)})
+toggle.id='switch'
 const draws=labels.map((label,i)=>{
 const s=document.createElement('section')
 s.innerHTML='<button class="photo"></button><div aria-live="polite"><small></small><h3></h3><p></p><aside></aside></div><nav></nav>'
-root.append(s)
+root.append(s);if(i===2)root.append(toggle)
 const [photo,info,nav]=s.children
 function draw(dir){
 const j=choice[i],[title,desc,alt]=menu[i][j]
-photo.setAttribute('aria-label',title+' vergrößern')
-photo.onclick=()=>{if(Date.now()<suppress)return;modal.querySelector('div').style.backgroundPosition=photo.style.backgroundPosition;modal.querySelector('h3').textContent=title;modal.showModal()}
-photo.style.backgroundPosition=(.65+j*32.9)+'% '+(.65+i*32.9)+'%'
-;[label+'　'+(j+1)+' / 4',title,desc,alt||''].forEach((v,k)=>info.children[k].textContent=v)
+const other=i===2&&preview
+const name=other?alt.split(' · ')[1]:title
+if(i===2)toggle.textContent=other?'Fleischgericht ansehen':'Alternative ansehen'
+photo.classList.toggle('alt',other)
+photo.setAttribute('aria-label',name+' vergrößern')
+photo.onclick=()=>{if(Date.now()<suppress)return;const zoom=modal.querySelector('div');zoom.classList.toggle('zoomAlt',other);zoom.style.backgroundPosition=other?photo.style.backgroundPosition:(.65+j*32.9)+'% '+(.65+i*32.9)+'%';modal.querySelector('h3').textContent=name;modal.querySelector('p').textContent=desc+(i===2?' · '+(other?title:alt):'');modal.showModal()}
+photo.style.backgroundPosition=other?(1+j%2*98)+'% '+(1+Math.floor(j/2)*98)+'%':(1+j*32.67)+'% '+(1+i*32.67)+'%'
+;[label+'　'+(j+1)+' / 4',name,desc,alt||''].forEach((v,k)=>info.children[k].textContent=v)
 info.lastChild.hidden=!alt
 if(dir&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(const el of [photo,info])el.animate([{opacity:.3,transform:'translateX('+dir*30+'px)'},{opacity:1,transform:'none'}],210)
 }
@@ -113,7 +119,7 @@ const codeOK=x=>/^[0-3]{4}-[0-6]$/.test(x)
 function state(){return choice.join('')+'-'+part.value}
 function restorePlan(x){
  if(!codeOK(x))return
- part.value=x.slice(-1);choose(x.slice(0,4))
+ part.value=x.slice(-1);preview=part.value==='6';choose(x.slice(0,4))
 }
 function load(k){
  try{return JSON.parse(read(k))||{}}catch{return {}}
@@ -132,7 +138,7 @@ function showPlans(){
  box.append(row)
  }
 }
-part.onchange=update
+part.onchange=()=>{preview=part.value==='6';draws[2](1);update()}
 el('store').onclick=()=>{
  const key=state(),name=prompt('Name für diese Auswahl',plans[key]||'Weihnachten '+(Object.keys(plans).length+1))
  if(!name?.trim())return
@@ -214,6 +220,7 @@ part.value=codeOK(incoming)?incoming[5]:/^[0-6]$/.test(read('part'))?read('part'
 if(codeOK(incoming))choice=incoming.slice(0,4).split('').map(Number)
 window.addEventListener('hashchange',()=>restorePlan(location.hash.slice(1)))
 showPlans()
+preview=part.value==='6'
 draws.forEach(f=>f())
 update()
 })()
