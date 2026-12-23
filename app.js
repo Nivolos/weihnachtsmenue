@@ -27,7 +27,8 @@ const recipes=[
 ['4 Stück Äpfel|25 g Butter|50 g Zucker|2 TL Zimt|150 g Spekulatius|250 g Mascarpone|200 g Quark|100 ml Apfelsaft','Äpfel schälen, entkernen und würfeln. Mit Butter, halbem Zucker und Zimt 8 Minuten braten. Mit halbem Saft ablöschen und abkühlen lassen.|Mascarpone, Quark, übrigen Zucker und Saft glatt rühren. Kekse zerbröseln, mit Äpfeln und Creme in sechs Gläser schichten. 2 Stunden kalt stellen.'],
 ['500 ml Sahne|100 ml Milch|50 g Zucker|5 g Agar-Agar (rein)|100 g Spekulatius|350 g Sauerkirschen (abgetropft)|200 ml Glühwein|10 g Speisestärke','Agar-Agar nach Packung für 600 ml dosieren, mit Milch, Sahne und Zucker verrühren und nach Packung sprudelnd kochen. Halbe Keksmenge fein gemahlen einrühren. In sechs Gläser füllen und 4 Stunden kühlen.|Stärke mit etwas kaltem Glühwein anrühren. Übrigen Wein mit Kirschen erhitzen, Stärke einrühren und aufkochen. Lauwarm mit Keksbröseln servieren.'],
 ['180 g Zartbitterschokolade|120 g Butter|3 Stück Eier|70 g Zucker|60 g Mehl|60 ml Sahne|450 ml Zimteis|300 g Sauerkirschen (abgetropft)|60 g Spekulatius','Für den Kern 60 g Schokolade in heißer Sahne schmelzen. Auf sechs kleine Silikonformen verteilen und 2 Stunden einfrieren.|Sechs Förmchen fetten. Übrige Schokolade und Butter schmelzen, abkühlen lassen. Eier und Zucker aufschlagen, Schokolade und Mehl unterheben. Kerne mittig in den Teig setzen und bedecken. Bei 180 °C 18–22 Minuten backen, bis der Teig durchgebacken ist. Mit erwärmten Kirschen, Eis und Keksbröseln servieren.'],
-['180 g weiße Schokolade|350 ml Sahne|150 g Quark|2 TL Lebkuchengewürz|3 Stück Orangen|60 g Haselnüsse|30 g Zucker','Schokolade in 100 ml heißer Sahne schmelzen und lauwarm abkühlen lassen. Mit Quark und Gewürz verrühren. Übrige Sahne steif schlagen, unterheben. In sechs Gläser füllen und 3 Stunden kalt stellen.|Zucker in einer Pfanne schmelzen, gehackte Nüsse einrühren und auf Backpapier abkühlen lassen. Orangen filetieren und mit dem Krokant verteilen.']
+['180 g weiße Schokolade|350 ml Sahne|150 g Quark|2 TL Lebkuchengewürz|3 Stück Orangen|60 g Haselnüsse|30 g Zucker','Schokolade in 100 ml heißer Sahne schmelzen und lauwarm abkühlen lassen. Mit Quark und Gewürz verrühren. Übrige Sahne steif schlagen, unterheben. In sechs Gläser füllen und 3 Stunden kalt stellen.|Zucker in einer Pfanne schmelzen, gehackte Nüsse einrühren und auf Backpapier abkühlen lassen. Orangen filetieren und mit dem Krokant verteilen.'],
+['18 Stück Vanillekipferl|300 g Himbeeren (frisch)|250 g Mascarpone|200 ml Sahne|20 g Puderzucker|1 Päckchen Vanillezucker','Sechs schöne Kipferl für die Deko beiseitelegen. Die übrigen zwölf grob zerbröseln und auf sechs Gläser à 250 ml verteilen.|Himbeeren vorsichtig waschen und abtropfen lassen. Mit der Gabel grob zerdrücken und je 50 g auf die Brösel geben.|Mascarpone mit Puderzucker und Vanillezucker kurz glatt rühren. Die kalte Sahne steif schlagen, unterheben und die Creme auf die Himbeeren geben.|Abgedeckt 1–2 Stunden kalt stellen. Erst beim Servieren ein ganzes Vanillekipferl auf jedes Glas setzen, damit es knusprig bleibt.']
 ]]
 
 ;(()=>{
@@ -36,10 +37,10 @@ const menu=[
 [['Cranberry-Rosmarin-Spritz','Cranberrysaft, Rosmarin und eisgekühlter Sekt, auch alkoholfrei'],['Birnen-Fizz','Birnennektar, Thymian, Zitrone und Soda'],['Heißer Apfelpunsch','Naturtrüber Apfelsaft, Zimt und Sternanis'],['Orangen-Spritz','Orange, Rosmarin und Prosecco oder Tonic']],
 [['Maronensuppe','Apfel, Thymian, Crème fraîche und knusprige Croûtons'],['Burrata auf Feldsalat','Karamellisierte Birne, Granatapfel, Walnüsse und Honig-Balsamico'],['Warmer Ziegenkäse','Feigen, Feldsalat, Walnüsse und Himbeerdressing'],['Rote-Bete-Carpaccio','Ziegenkäsecreme, Pistazien, Orange und Rucola']],
 [['Rosa Rinderfilet','Kartoffelgratin, Honigmöhren, Mandelbohnen und Rotweinschalotten','Vegetarisch · Portobello-Wellington mit Spinat und Walnüssen'],['Schweinefilet im Parmamantel','Steinpilzrisotto, Ofentomaten, Brokkolini und Salbeibutter','Mit Fisch · Lachs in Kräuterkruste'],['Geschmorte Rinderbäckchen','Serviettenknödel, Apfelrotkohl, Butterkarotten und Röstzwiebeln','Vegetarisch · Pilz-Bourguignon mit Schalotten'],['Entenbrust in Portweinsauce','Kartoffel-Sellerie-Püree, Ahorn-Rosenkohl und glasierte Möhren','Mit Fisch · Zander mit Orangenbutter']],
-[['Bratapfel-Tiramisu','Karamellisierte Äpfel, Spekulatius, Mascarpone und Zimt'],['Spekulatius-Panna-Cotta','Mit Agar-Agar und heißen Glühweinkirschen'],['Warmer Schokokuchen','Flüssiger Kern, Zimteis, Kirschen und Spekulatius-Crunch'],['Lebkuchen-Mousse','Weiße Schokolade, Orangenfilets und karamellisierte Haselnüsse']]]
+[['Bratapfel-Tiramisu','Karamellisierte Äpfel, Spekulatius, Mascarpone und Zimt'],['Spekulatius-Panna-Cotta','Mit Agar-Agar und heißen Glühweinkirschen'],['Warmer Schokokuchen','Flüssiger Kern, Zimteis, Kirschen und Spekulatius-Crunch'],['Lebkuchen-Mousse','Weiße Schokolade, Orangenfilets und karamellisierte Haselnüsse'],['Vanillekipferl im Glas','Kipferlbrösel, zerdrückte Himbeeren, Mascarponecreme und ein ganzes Vanillekipferl']]]
 const el=id=>document.getElementById(id), modal=document.querySelector('dialog')
 modal.querySelector('button').onclick=()=>modal.close()
-const valid=x=>typeof x==='string'&&/^[0-3]{4}$/.test(x)
+const valid=x=>typeof x==='string'&&/^[0-9]{4}$/.test(x)&&menu.every((course,i)=>Number(x[i])<course.length)
 function read(k){try{return localStorage.getItem('fest6.'+k)||''}catch{return ''}}
 function write(k,v){try{localStorage.setItem('fest6.'+k,v)}catch{el('note').textContent='Speichern ist in diesem Browser gesperrt.'}}
 let choice=[location.hash.slice(1),read('last'),'0120'].find(valid).split('').map(Number)
@@ -60,12 +61,12 @@ if(i===2)toggle.textContent=other?'Fleischgericht ansehen':'Alternative ansehen'
 photo.style.backgroundImage=picture(i,j,other)
 photo.setAttribute('aria-label',name+' vergrößern')
 photo.onclick=()=>{if(Date.now()<suppress)return;const zoom=modal.querySelector('div');zoom.style.backgroundImage=photo.style.backgroundImage;modal.querySelector('h3').textContent=name;modal.querySelector('p').textContent=desc+(i===2?' · '+(other?title:alt):'');modal.showModal()}
-;[label+'　'+(j+1)+' / 4',name,desc,alt||''].forEach((v,k)=>info.children[k].textContent=v)
+;[label+'　'+(j+1)+' / '+menu[i].length,name,desc,alt||''].forEach((v,k)=>info.children[k].textContent=v)
 info.lastChild.hidden=!alt
 if(dir&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(const el of [photo,info])el.animate([{opacity:.3,transform:'translateX('+dir*30+'px)'},{opacity:1,transform:'none'}],210)
 }
 function move(d){
-choice[i]=(choice[i]+d+4)%4
+choice[i]=(choice[i]+d+menu[i].length)%menu[i].length
 draw(d)
 update()
 }
@@ -84,7 +85,10 @@ return draw
 
 
 function choose(code){choice=code.split('').map(Number);draws.forEach(f=>f(1));update()}
-el('random').onclick=()=>choose(choice.map(n=>(n+1+Math.floor(Math.random()*3))%4).join(''))
+el('random').onclick=()=>choose(choice.map((n,i)=>{
+ const size=menu[i].length
+ return (n+1+Math.floor(Math.random()*(size-1)))%size
+}).join(''))
 el('heart').onclick=()=>{
  const key=choice.join('')
  if(favorites.has(key)) favorites.delete(key);else favorites.add(key)
@@ -115,7 +119,7 @@ function update(){paint()
 }
 const part=el('part')
 for(let n=0;n<=6;n++)part.add(new Option((6-n)+' × Fleisch · '+n+' × Alternative',n))
-const codeOK=x=>/^[0-3]{4}-[0-6]$/.test(x)
+const codeOK=x=>typeof x==='string'&&valid(x.slice(0,4))&&/^-[0-6]$/.test(x.slice(4))
 function state(){return choice.join('')+'-'+part.value}
 function restorePlan(x){
  if(!codeOK(x))return
@@ -155,7 +159,7 @@ function group(name){
  if(/filet|Rinderbäck|Entenbrust|schinken/i.test(name))return 'Fleisch & Fisch'
  if(/Sahne|Milch|Butter|Quark|Eier|Käse|Burrata|Crème|Mascarpone|Zimteis|Blätterteig/i.test(name))return 'Kühlregal & Eier'
  if(/saft|wein|Sekt|Nektar|Wasser|Tonic/i.test(name))return 'Getränke'
- if(/Äpfel|Bete|Nüsse|Feldsalat|Birnen|Petersilie|Rucola|Zitronen|Orangen|Thymian|Salbei|Rosmarin|Zwiebeln|Möhren|Schalotten|Kohl|Sellerie|Bohnen|Knoblauch|Kirschtomaten|Brokkolini|Kartoffeln|Champignons|Spinat|Portobello|Kräuterseitlinge|Granatapfel|Cranberrys|Feigen/i.test(name)&&!name.includes('Röst'))return 'Obst, Gemüse & Kräuter'
+ if(/Äpfel|Bete|Nüsse|Feldsalat|Birnen|Petersilie|Rucola|Zitronen|Orangen|Thymian|Salbei|Rosmarin|Zwiebeln|Möhren|Schalotten|Kohl|Sellerie|Bohnen|Knoblauch|Kirschtomaten|Brokkolini|Kartoffeln|Champignons|Spinat|Portobello|Kräuterseitlinge|Granatapfel|Himbeeren|Cranberrys|Feigen/i.test(name)&&!name.includes('Röst'))return 'Obst, Gemüse & Kräuter'
  return 'Vorrat & Sonstiges'
 }
 function add(parent,tag,value){
@@ -170,6 +174,8 @@ function render(){
  const r=recipes[i][j],title=menu[i][j][0],alt=menu[i][j][2]
  const d=add(box,'details','');d.open=opened[i]||false
  add(d,'summary',i===2&&a===6?alt:title)
+ if(i===1&&j===1)add(d,'p','Für vegetarische Gäste Burrata mit mikrobiellem Lab wählen.')
+ if(i===2&&j===0&&a)add(d,'p','Für die gemeinsamen Schalotten veganen Rotwein verwenden. Das Wellington separat vom Fleisch zubereiten.')
  function block([ingredients,steps],heading,multiplier=1){
  add(d,'h4',heading)
  const arr=items(ingredients,multiplier)
